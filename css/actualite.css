@@ -1,0 +1,522 @@
+/*Mise a jour general*/
+
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url(../images/fond_et_illustraction/fond/fond.png);
+    background-size:cover;
+}
+main{
+    padding: 50px;
+}
+/*fin mise a jour general*/
+/*En tete*/
+header{
+    display: flex;
+    flex-direction: column;
+    height: 160px;    
+}
+.barnoir{
+    width: 100%;
+    background-color: black;
+    height: 50%;
+}
+.logo{
+    height: 40px;
+    position: relative;
+    display: block;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.logo img{
+    height: 100%;
+    position: relative;
+    display: block;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.barblanche{
+    background-color: rgb(255, 255, 255);
+    height: 50%;
+    width: 100%;
+
+}
+.barblanche nav{
+    display: flex;
+    justify-content:space-evenly;
+    align-items: center;
+    position: relative;
+    font-size: 20px;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.barblanche nav ul{
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+.barblanche nav ul a{
+    text-decoration: none;
+    color: black;
+}
+.button_lien{
+    background-color: black;
+    padding: 10px;
+    border-radius: 5px;
+}
+.button_lien a{
+    color: white;
+    text-decoration: none;
+   
+}
+ /*En tete fin*/
+
+ /*bannier*/
+#bannier{
+    width: 100%;
+    margin-bottom: 100px;
+}
+#bannier .top h1{
+    font-size: 55px;
+    font-weight: normal;
+}
+#bannier .top h1 span{
+    font-weight: bold;
+}
+#bannier .top p{
+    font-size: 30px;
+    text-align: justify;
+    opacity: 75%;
+}
+#bannier .bottom{
+    width: 100%;
+}
+#bannier .bottom img{
+    width: 100%;
+}
+/*fin bannier*/
+
+/*Actualite*/
+.actualite{
+    margin-top: 50px;
+    width: 100%;
+}
+.actualite h1{
+    margin-bottom: 50px ;
+    font-size: 48px;
+}
+.actualite h1 span{
+    font-weight: mormal;
+    font-size: 40px;
+}
+.conteneur{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+.card{
+    width: 420px;
+    height: 650px;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 10px;
+    box-shadow: 0 10px 32px 0 rgba(0, 0, 0, 0.18), 0 2px 8px 0 rgba(0,0,0,0.10);
+}
+.photo_de_larticle{
+    height: 400px;
+    width: 90%;
+}
+.photo_de_larticle img{
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;   
+}
+.titre_sous_titre{
+    display: flex;
+    justify-content: center;
+    width: 90%;
+    flex-direction: column;
+    gap: 4px;
+}
+.titre_sous_titre h3{
+    font-size: 15px;
+    margin: 0;
+}
+.titre_sous_titre p{
+    font-size: 15px;
+    margin: 0;
+}
+.detail{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.detail p{
+    width: 90%;
+    text-align: justify;
+}
+.bas_du_card{
+    width: 90%;
+    height: 20px;
+}
+.telecharger{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    float: left;
+    text-decoration: none;
+}
+.telecharger a{
+    text-decoration: none;
+    color: #111;
+}
+.icon{
+    height: 100%;
+}
+.icon img{
+    height: 100%;
+}
+.autr{
+    margin-right: 30px;
+    display: flex;
+    height: 100%;
+    gap: 10px;
+    float:right;
+}
+.autr img{
+    height: 100%;
+}
+/*actualite fin*/
+
+.Galerie {
+    margin-top: 50px;
+    width: 100%;
+    padding: 0 5vw;
+    box-sizing: border-box;
+}
+.Galerie h1 {
+    margin-bottom: 40px;
+    font-size: 48px;
+}
+.Galerie h1 span {
+    font-weight: normal;
+    font-size: 40px;
+}
+
+.galerie {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    overflow: hidden; /* Ajouté pour éviter le dépassement */
+}
+.galerie .tranp {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95) 40%, rgba(255, 255, 255, 0) 100%);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    pointer-events: none; /* Pour éviter de bloquer les interactions sur les images */
+}
+.galerie .tranp .conten {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    margin-left: 60px;
+    width: 50%;
+    max-width: 500px;
+    pointer-events: auto; /* Pour permettre les interactions sur le contenu */
+    text-align: left;
+}
+#texter{
+    width: 300px;
+}
+.galerie .tranp h1 {
+    margin: 0;
+    font-size: 36px;
+    text-align: left;
+}
+.galerie .tranp p {
+    font-size: 22px;
+    width: 100%;
+    color: #222;
+    opacity: 0.85;
+    text-align: left;
+}
+.galerie .tranp .telechargement {
+    background-color: #111;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    width: fit-content;
+    min-width: 200px;
+    height: 44px;
+    padding: 0 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    pointer-events: auto;
+    text-decoration: none;
+}
+.galerie .tranp .telechargement:hover {
+    background-color: #fff;
+    border: 1px solid #111;
+}
+.galerie .tranp .telechargement img {
+    height: 22px;
+    filter: invert(1);
+    transition: filter 0.3s;
+}
+.galerie .tranp .telechargement:hover img {
+    filter: invert(0);
+}
+.galerie .tranp .telechargement p {
+    color: #fff;
+    font-size: 18px;
+    margin: 0;
+    transition: color 0.3s;
+}
+.galerie .tranp .telechargement:hover p {
+    color: #111;
+}
+.galerie .images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: center;
+    z-index: 1;
+    position: relative;
+    overflow: hidden; /* Ajouté pour éviter le dépassement */
+}
+.galerie .images img {
+    width: 260px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+    transition: transform 0.2s, box-shadow 0.2s;
+    max-width: 100%; /* Ajouté pour éviter le dépassement */
+    max-height: 100%; /* Ajouté pour éviter le dépassement */
+}
+.galerie .images img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 900px) {
+    .galerie .tranp .conten {
+        margin-left: 20px;
+        width: 80%;
+        max-width: none;
+    }
+    .galerie .images img {
+        width: 45vw;
+        height: 28vw;
+        min-width: 140px;
+        min-height: 100px;
+        max-width: 100%;
+        max-height: 100%;
+    }
+}
+@media (max-width: 600px) {
+   
+}
+
+ /* footer */
+ footer{
+    background-color: white;
+    height: 260px;
+    width: 100%;
+}
+footer .conteneurf{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 90%;
+    padding: 0px;
+}
+.conteneurf .gauche {
+    width: 250px;
+    height: 90%;
+    text-align: center;
+    color: black;
+}
+.conteneurf .gauche .logo{
+    position: relative;
+    height: 100px;
+    background-color: black;
+    top: 55px;
+}
+.conteneurf .gauche .logo img{
+    height: 40%;
+}
+.conteneurf .gauche .resaux{
+
+    position: relative;
+    top: 80px;
+    display: flex;
+    height: 20px;
+    gap: 20px;
+    left: 20px;
+}
+.conteneurf .gauche .resaux img{
+    height: 100%;
+}
+.conteneurf .centre {
+    height: 90%;
+    width: 300px;
+    text-align: center;
+    color: black;
+   
+}
+.conteneurf .droite{
+    width: 200px;
+    height: 90%;
+    text-align: center;
+    color: black;
+}
+.conteneurf .horaire{
+    height: 90%;
+    width: 250px;
+    padding-right: 35px;
+    text-align: center;
+    color: black; 
+}
+.conteneurf p{
+    display: block;
+}
+.conteneurf a{
+    display: inline-block;
+    text-decoration: none;
+    color: black;
+}
+/*footer fin*/
+@media only screen and (max-width: 600px) {
+    main{
+    padding: 20px;
+    gap: 20px;
+}
+    .barblanche nav ul{
+    display: none;
+    list-style: none;
+    gap: 25px;
+}
+/*gauche*/
+.gauche {
+    float: left;
+    width: 100%;
+}
+/*droite*/
+.droite{
+    display: none;
+    float: right;
+    width: 40%;
+    height: 115%;
+}
+.Apropos .droite{
+  display: none;
+}
+.contact .gauche{
+    display: none;
+}
+.Galerie h1 {
+    font-size: 32px;
+}
+.galerie .tranp .conten {
+    margin-left: 10px;
+    width: 95%;
+}
+.galerie .tranp h1 {
+    font-size: 22px;
+}
+.galerie .tranp p {
+    font-size: 15px;
+}
+.galerie .images img {
+    width: 90vw;
+    height: 40vw;
+    max-width: 100%;
+    max-height: 100%;
+}
+footer{
+    background-color: white;
+    height: auto;
+    width: 100%;
+}
+footer .conteneurf{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    height: 100%;
+    width: 100%;
+    padding: 0px;
+}
+.conteneurf .gauche {
+    width: 100%;
+    height: 90%;
+    text-align: center;
+    color: black;
+}
+.conteneurf .gauche .logo{
+    position: relative;
+    height: 100px;
+    background-color: black;
+    top: 55px;
+}
+.conteneurf .gauche .logo img{
+    height: 40%;
+}
+.conteneurf .gauche .resaux{
+
+    position: relative;
+    top: 10px;
+    left: 30px;
+    display: flex;
+    
+}
+.conteneurf .gauche .resaux img{
+    height: 100%;
+}
+.conteneurf .centre {
+    height: 90%;
+    width: 100%;
+    text-align: center;
+    color: black;
+   
+}
+.conteneurf .droite{
+    width: 100%;
+    height: 90%;
+    text-align: center;
+    color: black;
+}
+.conteneurf .horaire{
+    height: 90%;
+    width: 100%;
+    padding-right: 35px;
+    text-align: center;
+    color: black; 
+}
+}
