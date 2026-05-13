@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>🦕 Univers des Dinosaures VR</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+  <style>
+    #ui {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      text-align: center;
+      color: white;
+      font-family: sans-serif;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+    #ui h2 { margin: 0 0 4px; font-size: 1.1rem; }
+    #ui p  { margin: 0; font-size: 0.8rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<div id="ui">
+  <h2>🦕 Univers des Dinosaures</h2>
+  <p>Utilisez la souris ou le casque VR pour explorer</p>
+</div>
+
+<a-scene fog="type: exponential; color: #1a3a1a; density: 0.015"
+         background="color: #0d1f0d"
+         shadow="type: pcfsoft">
+
+  <!-- ═══════════════ ASSETS ═══════════════ -->
+  <a-assets timeout="10000">
+    <!-- Modèles 3D gratuits fiables -->
+    <a-asset-item id="trex"
+      src="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/Duck/glTF-Binary/Duck.glb">
+    </a-asset-item>
+  </a-assets>
+
+  <!-- ═══════════════ CIEL / AMBIANCE ═══════════════ -->
+  <!-- Ciel crépusculaire jungle -->
+  <a-sky color="#1a3a1a"></a-sky>
+
+  <!-- Caméra avec contrôles VR -->
+  <a-entity id="camera" camera position="0 1.6 0" look-controls movement-controls="fly: false; speed: 0.1"></a-entity>
+
+  <!-- Téléportation pour VR -->
+  <a-entity teleport-controls="camera: #camera; type: line"></a-entity>
+
+  <!-- Soleil bas (ambiance préhistorique) -->
+  <a-light type="directional"
+           position="5 10 -5"
+           color="#ff9944"
+           intensity="1.2"
+           cast-shadow="true">
+  </a-light>
+  <a-light type="ambient" color="#224422" intensity="0.8"></a-light>
+
+  <!-- Brume lumineuse verte -->
+  <a-light type="point" position="0 3 -5" color="#44ff44" intensity="0.3" distance="20"></a-light>
+  <a-light type="point" position="-8 2 -10" color="#ffaa00" intensity="0.4" distance="15"></a-light>
+
+  <!-- ═══════════════ SOL ═══════════════ -->
+  <!-- Terrain principal -->
+  <a-plane position="0 0 0"
+           rotation="-90 0 0"
+           width="80" height="80"
+           color="#2d5a1b"
+           shadow="receive: true">
+  </a-plane>
+
+  <!-- Zones de boue / eau -->
+  <a-plane position="6 0.01 -8"
+           rotation="-90 0 0"
+           width="6" height="4"
+           color="#4a3520"
+           opacity="0.9">
+  </a-plane>
+  <a-plane position="-10 0.01 -12"
+           rotation="-90 0 0"
+           width="8" height="5"
+           color="#1a4a6a"
+           opacity="0.85">
+  </a-plane>
+
+  <!-- ═══════════════ DINOSAURES ═══════════════ -->
+
+  <!-- T-Rex central (Duck GLB comme placeholder) -->
+  <a-entity
+    gltf-model="#trex"
+    position="0 0 -5"
+    scale="2 2 2"
+    rotation="0 180 0"
+    shadow="cast: true"
+    animation="property: rotation; to: 0 540 0; dur: 8000; loop: true; easing: linear">
+  </a-entity>
+
+  <!-- Dinosaure 2 — gauche -->
+  <a-entity
+    gltf-model="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/Duck/glTF-Binary/Duck.glb"
+    position="-5 0 -8"
+    scale="1.5 1.5 1.5"
+    rotation="0 45 0"
+    shadow="cast: true"
+    animation="property: position; to: -5 0.3 -8; dur: 1500; dir: alternate; loop: true; easing: easeInOutSine">
+  </a-entity>
+
+  <!-- Dinosaure 3 — droite -->
+  <a-entity
+    gltf-model="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/Duck/glTF-Binary/Duck.glb"
+    position="6 0 -10"
+    scale="3 3 3"
+    rotation="0 -60 0"
+    shadow="cast: true"
+    animation="property: rotation; to: 0 300 0; dur: 12000; loop: true; easing: linear">
+  </a-entity>
+
+  <!-- Dinosaure 4 — loin fond -->
+  <a-entity
+    gltf-model="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/Duck/glTF-Binary/Duck.glb"
+    position="-3 0 -18"
+    scale="4 4 4"
+    rotation="0 90 0"
+    shadow="cast: true">
+  </a-entity>
+
+  <!-- ═══════════════ VÉGÉTATION ═══════════════ -->
+
+  <!-- Fougères (cônes verts) -->
+  <a-cone position="-3 1 -4"  height="2" radius-bottom="0.8" color="#1a6b1a" shadow="cast:true"></a-cone>
+  <a-cone position="3 1.5 -5" height="3" radius-bottom="1"   color="#145214" shadow="cast:true"></a-cone>
+  <a-cone position="-6 2 -7"  height="4" radius-bottom="1.2" color="#1e7a1e" shadow="cast:true"></a-cone>
+  <a-cone position="8 1 -6"   height="2" radius-bottom="0.7" color="#2d8b2d" shadow="cast:true"></a-cone>
+  <a-cone position="-9 2.5 -9" height="5" radius-bottom="1.5" color="#0f5c0f" shadow="cast:true"></a-cone>
+  <a-cone position="4 3 -14"  height="6" radius-bottom="2"   color="#1a6b1a" shadow="cast:true"></a-cone>
+  <a-cone position="-5 2 -15" height="5" radius-bottom="1.8" color="#145214" shadow="cast:true"></a-cone>
+  <a-cone position="10 1.5 -12" height="3" radius-bottom="1" color="#2d8b2d" shadow="cast:true"></a-cone>
+
+  <!-- Troncs d'arbres -->
+  <a-cylinder position="-3 1 -4"  height="2" radius="0.2" color="#5c3d1e"></a-cylinder>
+  <a-cylinder position="3 1.5 -5" height="3" radius="0.25" color="#4a3010"></a-cylinder>
+  <a-cylinder position="-6 2 -7"  height="4" radius="0.3" color="#5c3d1e"></a-cylinder>
+  <a-cylinder position="8 1 -6"   height="2" radius="0.2" color="#4a3010"></a-cylinder>
+  <a-cylinder position="-9 2.5 -9" height="5" radius="0.4" color="#5c3d1e"></a-cylinder>
+
+  <!-- Rochers -->
+  <a-sphere position="4 0.4 -3"   radius="0.8" color="#6b6b5a" shadow="cast:true"></a-sphere>
+  <a-sphere position="-4 0.3 -6"  radius="0.6" color="#5a5a4a" shadow="cast:true"></a-sphere>
+  <a-sphere position="9 0.5 -9"   radius="1"   color="#7a7a6a" shadow="cast:true"></a-sphere>
+  <a-sphere position="-12 0.4 -8" radius="0.7" color="#6b6b5a" shadow="cast:true"></a-sphere>
+  <a-sphere position="2 0.3 -15"  radius="1.2" color="#5a5a4a" shadow="cast:true"></a-sphere>
+
+  <!-- Herbes hautes (boîtes plates) -->
+  <a-box position="1 0.3 -3"   width="0.1" height="0.6" depth="0.1" color="#3a8a1a"></a-box>
+  <a-box position="1.2 0.3 -3" width="0.1" height="0.8" depth="0.1" color="#2d7a10"></a-box>
+  <a-box position="-2 0.3 -4"  width="0.1" height="0.5" depth="0.1" color="#3a8a1a"></a-box>
+  <a-box position="-2.2 0.3 -4" width="0.1" height="0.7" depth="0.1" color="#2d7a10"></a-box>
+  <a-box position="5 0.3 -7"   width="0.1" height="0.6" depth="0.1" color="#3a8a1a"></a-box>
+
+  <!-- ═══════════════ VOLCANS / MONTAGNES ═══════════════ -->
+  <a-cone position="-20 8 -30" height="16" radius-bottom="10" color="#3a2a1a" shadow="cast:true"></a-cone>
+  <a-cone position="18 6 -28"  height="12" radius-bottom="8"  color="#2a1a0a" shadow="cast:true"></a-cone>
+  <!-- Lave (lueur rouge) -->
+  <a-light type="point" position="-20 16 -30" color="#ff3300" intensity="1.5" distance="25"></a-light>
+  <a-sphere position="-20 16.5 -30" radius="1.5" color="#ff4400" opacity="0.8"
+    animation="property: opacity; from: 0.5; to: 1; dur: 800; dir: alternate; loop: true">
+  </a-sphere>
+
+  <!-- ═══════════════ PARTICULES / MÉTÉORITES ═══════════════ -->
+  <!-- Étoiles -->
+  <a-entity position="0 0 0">
+    <a-sphere position="15 20 -40"  radius="0.1" color="white" opacity="0.8"></a-sphere>
+    <a-sphere position="-20 25 -45" radius="0.1" color="white" opacity="0.9"></a-sphere>
+    <a-sphere position="5 30 -50"   radius="0.15" color="white" opacity="0.7"></a-sphere>
+    <a-sphere position="-10 18 -35" radius="0.1" color="white" opacity="0.8"></a-sphere>
+    <a-sphere position="25 22 -42"  radius="0.12" color="white" opacity="0.9"></a-sphere>
+    <a-sphere position="-30 28 -48" radius="0.1" color="white" opacity="0.6"></a-sphere>
+    <a-sphere position="12 35 -55"  radius="0.1" color="white" opacity="0.8"></a-sphere>
+    <a-sphere position="-5 15 -30"  radius="0.08" color="white" opacity="0.7"></a-sphere>
+  </a-entity>
+
+  <!-- Lune préhistorique -->
+  <a-sphere position="-15 25 -50" radius="3" color="#ffffcc" opacity="0.9"
+    animation="property: position; from: -15 25 -50; to: -12 27 -50; dur: 10000; dir: alternate; loop: true; easing: easeInOutSine">
+  </a-sphere>
+  <a-light type="point" position="-15 25 -50" color="#ffffaa" intensity="0.5" distance="60"></a-light>
+
+  <!-- ═══════════════ CAMÉRA ═══════════════ -->
+  <a-camera position="0 1.6 3" wasd-controls="acceleration: 20" look-controls>
+    <a-cursor color="#ffffff" opacity="0.8"></a-cursor>
+  </a-camera>
+
+</a-scene>
+
+</body>
+</html>
